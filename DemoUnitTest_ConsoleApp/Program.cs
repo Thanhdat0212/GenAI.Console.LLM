@@ -10,8 +10,10 @@ public class Program
         if (calculatorPath == null) { Console.WriteLine("Calculator.cs not found"); return; }
         string methodCode = await File.ReadAllTextAsync(calculatorPath, Encoding.UTF8);
 
-        var prompt = "Write a real xUnit test for the following C# method.\n" +
-                     "Do not use Moq. Just call the method and assert the result.\n\n" +
+        var prompt = "Write a complete xUnit test class in C# for the following code.\n" +
+                     "Include: using Xunit; and the full class definition with [Fact] methods.\n" +
+                     "Do not use Moq. Just call the method and assert the result.\n" +
+                     "Output only valid C# code, no explanation.\n\n" +
                      "Code:\n" + methodCode;
 
         var client = new HttpClient { Timeout = TimeSpan.FromMinutes(6) };
@@ -19,7 +21,7 @@ public class Program
             new AuthenticationHeaderValue("Bearer", "lm-studio");
 
         var body = new {
-            model = "openai/gpt-oss-20b",
+            model = "MaziyarPanahi/Mistral-7B-Instruct-v0.3-GGUF",
             messages = new[] { new { role = "user", content = prompt } },
             max_tokens = 400, stream = false, temperature = 0.2
         };
